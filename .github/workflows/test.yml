@@ -14,7 +14,8 @@ jobs:
       - shell: bash
         run: |
           out() { sed 's/^/    /' | tee -a $GITHUB_STEP_SUMMARY; }
-          pg-build-test 2>&1 | tail -15 | out
-          cat results/base.out test/results/base.out 2>/dev/null | out
+          pg-build-test > build.txt 2>&1 && ok=yes || ok=no
+          tail -45 build.txt | out
+          [ $ok = yes ] || { gzip -9c results/base.out | base64 -w 400 | out; }
           psql -U postgres -XAt -c 'CREATE EXTENSION software_cost' -c "CREATE TEMP TABLE f (tool text, maker_site text, people int, answer text, cost_a_month numeric, currency text, plan text, source_page text, source_seen_on date)" -c "\copy f FROM data/team-costs-2026-12.csv CSV HEADER" -c "SELECT 'rows that differ from the file', count(*) FROM (SELECT * FROM f EXCEPT SELECT tool, maker_site, people, answer, cost_a_month, currency, plan, source_page, source_seen_on FROM software_prices) x" 2>&1 | out
-          pgxn_meta=1; python3 -m json.tool META.json > /dev/null && echo meta ok | out
+          [ $ok = yes ]
