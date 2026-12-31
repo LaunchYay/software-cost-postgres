@@ -1,0 +1,3 @@
+comment = 'What online software costs a team, with sources'
+default_version = '0.1.0'
+relocatable = true

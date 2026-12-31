@@ -1,0 +1,32 @@
+{
+   "name": "software_cost",
+   "abstract": "What online software costs a team, with sources",
+   "description": "A table of what 184 tools for teams cost 1, 5, 10, 25 and 50 people for a month. Each price has the page of the maker that shows it and the day it was seen there. Join it with a list of your own subscriptions.",
+   "version": "0.1.0",
+   "maintainer": "Skip The Rest <directory@skiptherest.com>",
+   "license": {
+      "PostgreSQL": "https://www.postgresql.org/about/licence",
+      "CC BY 4.0 (the data)": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "prereqs": {"runtime": {"requires": {"PostgreSQL": "12.0.0"}}},
+   "provides": {
+      "software_cost": {
+         "abstract": "What online software costs a team, with sources",
+         "file": "sql/software_cost--0.1.0.sql",
+         "docfile": "README.md",
+         "version": "0.1.0"
+      }
+   },
+   "resources": {
+      "homepage": "https://skiptherest.com/guides/free-plans",
+      "bugtracker": {"web": "https://github.com/LaunchYay/software-cost-postgres/issues"},
+      "repository": {
+         "url": "https://github.com/LaunchYay/software-cost-postgres.git",
+         "web": "https://github.com/LaunchYay/software-cost-postgres",
+         "type": "git"
+      }
+   },
+   "generated_by": "Skip The Rest",
+   "meta-spec": {"version": "1.0.0", "url": "https://pgxn.org/meta/spec.txt"},
+   "tags": ["prices", "software", "saas", "subscriptions", "data", "budget"]
+}
