@@ -1,1 +1,72 @@
-not made yet
+CREATE EXTENSION software_cost;
+SELECT count(*), count(DISTINCT tool), min(source_seen_on) >= '2026-12-24' AS from_day, max(source_seen_on) <= '2026-12-29' AS to_day FROM software_prices;
+ count | count | from_day | to_day 
+-------+-------+----------+--------
+   920 |   184 | t        | t
+(1 row)
+
+SELECT tool, people, answer, cost_a_month, currency, plan FROM software_cost('calendly', 10);
+   tool   | people | answer | cost_a_month | currency |   plan   
+----------+--------+--------+--------------+----------+----------
+ Calendly |     10 | sum    |       120.00 | USD      | Standard
+(1 row)
+
+SELECT tool, people, cost_a_month FROM software_cost('Clockify', 7);
+   tool   | people | cost_a_month 
+----------+--------+--------------
+ Clockify |     10 |        49.90
+(1 row)
+
+SELECT answer, cost_a_month IS NULL AS no_sum FROM software_cost('Zapier', 50);
+   answer   | no_sum 
+------------+--------
+ on request | t
+(1 row)
+
+SELECT count(*) FROM software_cost('No Such Tool', 1);
+ count 
+-------
+     0
+(1 row)
+
+SELECT count(*) FROM software_cost('Calendly', 51);
+ count 
+-------
+     0
+(1 row)
+
+SELECT count(*) FROM software_cost('Calendly', 0);
+ count 
+-------
+     0
+(1 row)
+
+SELECT * FROM software_total(ARRAY['Calendly', 'Clockify', 'Kimai', 'No Such Tool'], 1);
+ currency | cost_a_month |  without_a_sum   
+----------+--------------+------------------
+ EUR      |         3.99 | {"No Such Tool"}
+(1 row)
+
+SELECT * FROM software_total(ARRAY['No Such Tool'], 1);
+ currency | cost_a_month |  without_a_sum   
+----------+--------------+------------------
+          |              | {"No Such Tool"}
+(1 row)
+
+SELECT count(*) FROM software_prices WHERE (cost_a_month IS NULL) <> (answer NOT IN ('sum', 'at most', 'free'));
+ count 
+-------
+     0
+(1 row)
+
+DROP EXTENSION software_cost;
+CREATE SCHEMA elsewhere;
+CREATE EXTENSION software_cost SCHEMA elsewhere;
+SET search_path = public, elsewhere;
+SELECT cost_a_month FROM software_cost('Calendly', 10);
+ cost_a_month 
+--------------
+       120.00
+(1 row)
+
+DROP EXTENSION software_cost;
