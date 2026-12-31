@@ -1,0 +1,17 @@
+CREATE EXTENSION software_cost;
+SELECT count(*), count(DISTINCT tool), min(source_seen_on) >= '2026-12-24' AS from_day, max(source_seen_on) <= '2026-12-29' AS to_day FROM software_prices;
+SELECT tool, people, answer, cost_a_month, currency, plan FROM software_cost('calendly', 10);
+SELECT tool, people, cost_a_month FROM software_cost('Clockify', 7);
+SELECT answer, cost_a_month IS NULL AS no_sum FROM software_cost('Zapier', 50);
+SELECT count(*) FROM software_cost('No Such Tool', 1);
+SELECT count(*) FROM software_cost('Calendly', 51);
+SELECT count(*) FROM software_cost('Calendly', 0);
+SELECT * FROM software_total(ARRAY['Calendly', 'Clockify', 'Kimai', 'No Such Tool'], 1);
+SELECT * FROM software_total(ARRAY['No Such Tool'], 1);
+SELECT count(*) FROM software_prices WHERE (cost_a_month IS NULL) <> (answer NOT IN ('sum', 'at most', 'free'));
+DROP EXTENSION software_cost;
+CREATE SCHEMA elsewhere;
+CREATE EXTENSION software_cost SCHEMA elsewhere;
+SET search_path = public, elsewhere;
+SELECT cost_a_month FROM software_cost('Calendly', 10);
+DROP EXTENSION software_cost;
