@@ -48,7 +48,7 @@ Without `make`: `pgxn install software_cost`, or copy `software_cost.control` an
 
 **`software_cost(tool, people)`** gives the row of one tool. Capitals don't matter. A size between those in the data gets the row of the next size up, and its `people` says which one that is. No row comes back for a tool that isn't in the data, or for more than 50 people.
 
-**`software_total(tools, people)`** adds up a list, with one row for each currency, because dollars and euros are never converted. `without_a_sum` names the tools without a price and those that aren't in the data.
+**`software_total(tools, people)`** adds up a list, with one row for each currency, because dollars and euros are never converted. `without_a_sum` names the tools without a price and those that aren't in the data. Free ones add nothing and aren't named there.
 
 A sum covers people only: no extra use, add-ons, taxes or discounts. [How the prices are read and checked](https://skiptherest.com/how-we-check).
 
